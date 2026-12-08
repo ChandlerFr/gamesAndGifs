@@ -17,7 +17,7 @@ if(stats != null){
 
 function drawGameGridWithFlexbox() {
     clearInterval(timerFunction);
-    var grid = document.getElementById("grid");
+    let grid = document.getElementById("grid");
     grid.innerHTML = "";
     board = [];
     mines = [];
