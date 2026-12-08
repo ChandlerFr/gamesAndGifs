@@ -1,5 +1,6 @@
 let savedGifs = JSON.parse(localStorage.getItem("gifs"));
 let randomGifs = [];
+// sets inital saved gifs to the ones on local storage if there are any there
 if(savedGifs == null){
     randomGifs = [
         "https://giphy.com/embed/AXmgkbAArNg6A",
@@ -15,9 +16,11 @@ if(savedGifs == null){
 else{
     randomGifs = savedGifs;
 }
+// initial randomization of shown gif
 randomize();
 
 function randomize(){
+    // randomize shown gif to a gif that is not currently shown
     let randomIndex = Math.floor(Math.random() * randomGifs.length);
     while(randomGifs.length != 1 && randomIndex == randomGifs.indexOf(document.getElementById("gif").src)){
         randomIndex = Math.floor(Math.random() * randomGifs.length);
@@ -26,6 +29,9 @@ function randomize(){
 }
 
 function updateGifs(){
+    // Called to add a gif to the list via the form
+    // a if statement could be used to validate input 
+    // but it is already handled by type="url" in the form
     event.preventDefault();
     document.getElementById("addGifs").innerText = "Add gifs via this input";
     randomGifs.push(document.getElementById("userLink").value);
@@ -34,11 +40,13 @@ function updateGifs(){
 }
 
 function saveList(){
+    // saves list to localStorage
     let gifs = JSON.stringify(randomGifs);
     localStorage.setItem("gifs", gifs);
 }
 
 function clearGifs(){
+    // resets saved gifs to original list
     document.getElementById("addGifs").innerText = "Add gifs via this input";
     localStorage.removeItem("gifs");
     randomGifs = [
@@ -55,6 +63,7 @@ function clearGifs(){
 }
 
 function removeGif(){
+    // removes current shown gif if there are enough gifs to do so
     if(randomGifs.length <= 1){
         document.getElementById("addGifs").innerText = "You are out of gifs! Add gifs via this input";
         return;
