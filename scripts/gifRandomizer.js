@@ -30,11 +30,11 @@ function randomize(){
 
 function updateGifs(){
     // Called to add a gif to the list via the form
+    event.preventDefault();
     if(!document.getElementById("userLink").value.includes("giphy")){
         document.getElementById("addGifs").innerText = "That is not a giphy link";
         return;
     }
-    event.preventDefault();
     document.getElementById("addGifs").innerText = "Add gifs via this input";
     randomGifs.push(document.getElementById("userLink").value);
     document.getElementById("gif").src = document.getElementById("userLink").value;
