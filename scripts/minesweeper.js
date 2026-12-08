@@ -8,14 +8,17 @@ let flags = [];
 let seconds = 0;
 let timerFunction;
 
+// set up game grid
 drawGameGridWithFlexbox();
 
+// gets stored stats if anything is there
 let stats = localStorage.getItem("mineSweeperStats");
 if(stats != null){
     document.getElementById("winLose").innerHTML = stats;
 }
 
 function drawGameGridWithFlexbox() {
+    // sets up game board
     clearInterval(timerFunction);
     let grid = document.getElementById("grid");
     grid.innerHTML = "";
@@ -45,6 +48,7 @@ function drawGameGridWithFlexbox() {
 }
 
 function makeMines(id){
+    // makes mines making sure not to add any around the 9 squares the player picked
     for(let i = 0; i < numOfMines; i++){
         let row = Math.floor(Math.random() * boardSize);
         let col = Math.floor(Math.random() * boardSize);
@@ -69,7 +73,9 @@ function checkInput(id, r, c){
     }
     return false;
 }
+
 function handleClickOnSquare(){
+    // handles click
     if(!playing || flags.includes(event.target)) return;
     if(mines.length == 0){
         makeMines(event.target.id);
@@ -97,6 +103,7 @@ function handleClickOnSquare(){
 }
 
 function updateTimer(){
+    // updates timer
     if(playing){
         seconds++;
         document.getElementById("timer").innerText = "seconds passed: " + seconds;
@@ -105,7 +112,9 @@ function updateTimer(){
         clearInterval(timerFunction);
     }
 }
+
 function handleRightClickOnSquare(){
+    // adds a mine to square on right click
     event.preventDefault();
     if(!playing) return;
     if(flags.includes(event.target)){
@@ -120,6 +129,8 @@ function handleRightClickOnSquare(){
 }
 
 function revealNum(id){
+    // reveals the number of mines around the given square
+    // if its zero reveal all the squares around that square as well
     if(document.getElementById(id) == null || document.getElementById(id).innerText != "") return;
     let count = 0;
     let row = parseInt(id[0], 10);
