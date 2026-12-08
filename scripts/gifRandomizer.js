@@ -30,8 +30,10 @@ function randomize(){
 
 function updateGifs(){
     // Called to add a gif to the list via the form
-    // a if statement could be used to validate input 
-    // but it is already handled by type="url" in the form
+    if(!document.getElementById("userLink").value.includes("giphy")){
+        document.getElementById("addGifs").innerText = "That is not a giphy link";
+        return;
+    }
     event.preventDefault();
     document.getElementById("addGifs").innerText = "Add gifs via this input";
     randomGifs.push(document.getElementById("userLink").value);
