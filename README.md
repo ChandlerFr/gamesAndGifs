@@ -1,6 +1,6 @@
 # gamesAndGifs
 A small website showcasing some javascript usecases.
 Includes:
-Minesweeper
-Blackjack
+Minesweeper,
+Blackjack,
 A gif randomizer
