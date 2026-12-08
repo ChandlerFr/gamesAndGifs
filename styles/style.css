@@ -1,0 +1,162 @@
+body{
+    background-color: gray;
+}
+.gridStyle {
+    display: flex;
+    justify-self: center;
+    flex-wrap: wrap;
+    height: 500px;
+    width: 500px;
+    gap: 2%;
+    margin-bottom: 20px;
+}
+
+.square {
+    width: 15%;
+    height: 15%;
+    background-color: green;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    border-radius: 8px;
+    color: white;
+}
+
+.mine {
+    background-color: red;
+    color: white;
+}
+
+#status {
+    text-align: center;
+    color: white;
+    margin-bottom: 0px;
+}
+#button{
+    display: flex;
+    justify-content: center;
+}
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+a {
+    color: white;
+}
+.navBox {
+    width: 100px;
+    height: auto;
+    background-color: blue;
+    text-align: center;
+    color: white;
+}
+#mainBox {
+    display: flex;
+    justify-content: center;
+}
+
+.content {
+    text-align: center;
+    margin: auto auto;
+    background-color: aliceblue;
+    padding: 10px;
+    width: 20%;
+    font-size: small;
+}
+
+#timer {
+    text-align: center;
+    color: white;
+    margin-top: 0px;
+}
+
+table {
+    border-collapse: collapse;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+th, td {
+    border: solid 1px;
+}
+
+@media (max-width: 850px) {
+    #mainBox {
+        flex-direction: column;
+    }
+    .content{
+        margin-top: 50px;
+        width: 60%;
+    }
+    .gridStyle{
+        width: 60%;
+    }
+    #deck {
+        margin-top: 50px;
+    }
+    #deckAndButton, #totals {
+        margin: auto;
+    }
+}
+
+footer {
+    text-align: center;
+}
+
+.hand {
+    display: flex;
+    justify-self: center;
+    flex-wrap: wrap;
+    height: 200px;
+    width: 250px;
+    gap: 2%;
+    margin-bottom: 20px;
+}
+
+.card{
+    width: 28%;
+    height: 45%;
+    background-color: white;
+    border: solid 3px darkred;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+#deck{
+    height: 90px;
+    width: 70px;
+    background-color: white;
+    border: solid 3px darkred;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+#deckAndButton{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-direction: column;
+    width: 130px;
+}
+
+#totals {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    width: 130px;
+}
+
+#frame {
+    display: flex;
+    justify-content: center;
+}

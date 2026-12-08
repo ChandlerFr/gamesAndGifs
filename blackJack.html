@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackjack</title>
+    <link rel="stylesheet" href="styles/style.css"></link>
+    <script src="scripts/blackjack.js" defer></script>
+</head>
+<body>
+    <nav>
+        <div class="navBox">
+            <p><a href="index.html">Minesweeper</a></p>
+        </div>
+        <div class="navBox">
+            <p>nav bar</p>
+        </div>
+        <div class="navBox">
+            <p><a href="gifs.html">gifs</a></p>
+        </div>
+    </nav>
+    <section id="mainBox">
+        <article class="content">
+            <p>Blackjack Rules</p>
+            <ul>
+                <li>Click the deck to get a new card</li>
+                <li>Try to get as close to 21 as possible</li>
+                <li>If you get over 21 you lose</li>
+                <li>Aces are worth 11 unless you get over 21 then they are worth 1</li>
+                <li>No casino rules</li>
+            </ul>
+        </article>
+        <div id="deckAndButton">
+            <div id="deck">deck</div>
+            <div id="button" style="margin-top: 10px;">
+                <button onclick="computerTurn()">Hold</button>
+            </div>
+        </div>
+        <div id="gameBoard">
+            <h1 id="status"></h1>
+            <div class="hand" id="computer"></div>
+            <div class="hand" id="player"></div>
+            <div id="button">
+                <button onclick="makeGame()">Reset Game</button>
+            </div>
+        </div>
+        <div id="totals">
+            <p id="computerTotal">Computer total: </p>
+            <p id="playerTotal">Player total: </p>
+        </div>
+        <article class="content">
+            <table id="winLose">
+                <tr>
+                    <th>Win/Lose</th>
+                    <th>Points</th>
+                </tr>
+            </table>
+            <button onclick="resetTable()">Reset Stats</button>
+        </article>
+    </section>
+    <footer>
+        <p>This website was made for CS1080: Intro to Web Site Dev</p>
+    </footer>
+</body>
+</html>

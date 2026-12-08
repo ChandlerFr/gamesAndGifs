@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gif Randomizer</title>
+    <link rel="stylesheet" href="styles/style.css"></link>
+    <script src="scripts/gifRandomizer.js" defer></script>
+</head>
+<body>
+    <body>
+    <nav>
+        <div class="navBox">
+            <p><a href="blackJack.html">blackjack</a></p>
+        </div>
+        <div class="navBox">
+            <p>nav bar</p>
+        </div>
+        <div class="navBox">
+            <p><a href="index.html">Minesweeper</a></p>
+        </div>
+    </nav>
+    <section id="mainBox">
+        <article class="content">
+            <p>Random bunny gifs from giphy.com</p>
+            <button onclick="saveList()">Save Gifs</button>
+            <button onclick="clearGifs()">Reset Gifs</button>
+            <button onclick="removeGif()">Remove Gif</button>
+        </article>
+        <div>
+            <div id="frame">
+                <iframe id="gif" src="" width="480" height="360" frameBorder="0"></iframe>
+            </div>
+            <div id="button">
+                <button onclick="randomize()">Randomize</button>
+            </div>
+        </div>
+        <article class="content">
+            <p id="addGifs">Add gifs via this input</p>
+            <form onsubmit="updateGifs()">
+                <div>
+                    <label for="userLink">gif link:</label>
+                    <input id="userLink" type="url" name="link" placeholder="https://giphy.com/embed/..." required>
+                </div>
+                <button type="submit">Submit</button>
+            </form>
+        </article>
+    </section>
+    <footer>
+        <p>This website was made for CS1080: Intro to Web Site Dev</p>
+    </footer>
+</body>
+</html>
