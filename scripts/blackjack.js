@@ -12,13 +12,17 @@ let computerScore = 0;
 let playing = true;
 let hiddenCard = "";
 
+// gets stats from localstorage if anything is there
 let stats = localStorage.getItem("stats");
 if(stats != null){
     document.getElementById("winLose").innerHTML = stats;
 }
 
+// set up inital game
 makeGame();
+
 function makeGame(){
+    // sets up the game
     document.getElementById("status").innerText = "";
     playing = true;
     deck = [];
@@ -46,6 +50,7 @@ function makeGame(){
 }
 
 function drawCard(hand, parent){
+    //adds a card from the deck to hand
     let newCard = deck.pop();
     let div = document.createElement("div");
     hand.push(div);
@@ -72,6 +77,7 @@ function drawCard(hand, parent){
 
 document.getElementById("deck").addEventListener("click", handleClickOnDeck);
 function handleClickOnDeck(){
+    // handles click on deck
     if(!playing) return;
     drawCard(playerHand, player);
     if(playerScore > 21){
@@ -94,6 +100,7 @@ function handleClickOnDeck(){
 }
 
 function computerTurn(){
+    // computer turn
     if(!playing)return;
     playing = false;
     computerHand[0].innerText = hiddenCard.split("-")[1];
